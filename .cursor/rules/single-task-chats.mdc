@@ -1,0 +1,11 @@
+---
+description: Keep each chat to one primary task (max two related)
+alwaysApply: true
+---
+
+# Task scope
+
+- One chat = one primary outcome. A second task is allowed only if it is a direct prerequisite or immediate follow-up of the first.
+- If the user adds more work mid-chat: finish or park the current task, then ask them to start a **new chat** for the rest. Do not silently expand scope.
+- Reject bundled asks ("also refactor X, then add Y, then fix Z") — do the first, list the rest as out of scope for this thread.
+- Prefer ending the turn when the task is done over continuing "while we're here."

@@ -1,0 +1,27 @@
+---
+description: Server Actions, Zod validation, and TanStack Query boundaries
+globs: "**/actions/**/*.{ts,tsx},**/*actions*.ts,**/app/api/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Server Actions and validation
+
+- Keep Server Actions thin: validate → authorize → call domain/db → return typed result.
+- Validate every action and API route input with Zod before touching the database.
+- Prefer Server Actions for mutations; use TanStack Query on the client for cache, refetch, and interactive reads — avoid duplicating the same fetch path in RSC and Query without a clear reason.
+- Avoid long-lived or heavy in-memory logic in serverless handlers.
+
+```typescript
+// ❌ BAD
+export async function createItem(data: unknown) {
+  await db.insert(items).values(data as Item);
+}
+
+// ✅ GOOD
+const createItemSchema = z.object({ title: z.string().min(1) });
+
+export async function createItem(raw: unknown) {
+  const data = createItemSchema.parse(raw);
+  await db.insert(items).values(data);
+}
+```

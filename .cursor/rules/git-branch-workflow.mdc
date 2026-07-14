@@ -1,0 +1,26 @@
+---
+description: Feature → dev → main branch and PR workflow
+alwaysApply: true
+---
+
+# Branch workflow
+
+```
+feature/<short-name>  →  PR into `dev`  →  PR into `main` (prod)
+```
+
+| Branch | Purpose | Deploy |
+|---|---|---|
+| `feature/...` | One issue of work | Vercel Preview on the PR |
+| `dev` | Integration / staging | Vercel Preview or staging alias |
+| `main` | Production | Production domain |
+
+## Rules
+
+- Branch from `dev` for normal work: `feature/issue-N-short-name`.
+- Open PRs into `dev` first. Do not merge feature branches straight to `main`.
+- Promote to prod with a PR `dev` → `main` when staging looks good.
+- Hotfixes: branch from `main`, PR → `main`, then back-merge `main` → `dev`.
+- Every PR should reference an issue (`Closes #N` when it fully finishes the ticket).
+- Prefer squash merges into `dev` and `main`.
+- Do not push directly to protected `main` or `dev`.

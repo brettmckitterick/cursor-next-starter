@@ -1,0 +1,20 @@
+---
+description: Drizzle ORM and Neon Postgres query patterns
+globs: "**/db/**/*.{ts,tsx},**/schema/**/*.{ts,tsx},**/*schema*.ts,**/drizzle/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Drizzle-first data access
+
+- Use Drizzle ORM for all database interactions; do not invent ad-hoc SQL client wrappers.
+- Keep queries SQL-idiomatic and transparent — prefer clear `select`/`insert`/`update`/`delete` over opaque helpers.
+- Define schema in TypeScript with Drizzle; share inferred types with the app where possible.
+- Colocate schema, relations, and DB client under existing `db` / schema modules when they exist; extend before adding parallel layers.
+
+```typescript
+// ❌ BAD — raw client usage when Drizzle is available
+await sql`SELECT * FROM users WHERE id = ${id}`;
+
+// ✅ GOOD — Drizzle query
+await db.select().from(users).where(eq(users.id, id));
+```

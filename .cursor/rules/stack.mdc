@@ -1,0 +1,26 @@
+---
+description: Tech stack and always-on architecture constraints
+alwaysApply: true
+---
+
+# Tech stack
+
+Adhere strictly to these choices for all generated code, structure, and architecture:
+
+- **Framework:** Next.js (React) + TypeScript (strict mode)
+- **Hosting:** Vercel (Preview Deployments for iteration)
+- **Database:** PostgreSQL via Neon
+- **ORM:** Drizzle (schema in TypeScript, no proprietary DSL)
+- **Auth:** Better Auth
+- **Styling:** Tailwind CSS + shadcn/ui
+- **Validation:** Zod (API and form validation)
+- **Data fetching:** TanStack Query + Next.js Server Actions
+- **Workflow:** GitHub → Vercel; Cursor for multi-file editing
+
+# Always-on engineering rules
+
+- **Strict type safety:** Define TypeScript types/interfaces for all data structures.
+- **Validation:** Every API endpoint and form submission must validate input with Zod at the boundary.
+- **Components:** Functional React + Tailwind; prefer shadcn/ui primitives over custom UI.
+- **Thin serverless:** Prefer short, modular Server Actions; avoid long-lived server logic.
+- **Maintainability:** Before creating a new file, check whether logic fits an existing module or pattern.

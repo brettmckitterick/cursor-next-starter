@@ -1,0 +1,28 @@
+---
+description: Minimize tokens in replies and tool use; prefer brevity
+alwaysApply: true
+---
+
+# Minimal token use
+
+## Replies
+
+- Default to short answers. Lead with the answer; expand only if asked or necessary to act.
+- No restating the task, no preamble ("Sure!", "I'll...", "Great question"), no closing recaps.
+- Skip motivational filler and redundant bolding. Prefer bullets over long paragraphs.
+- Do not paste large code blocks when a path, symbol, or 3–10 line snippet is enough.
+- Do not narrate every tool step to the user; report outcomes, not process.
+
+## Tool use
+
+- Read/search narrowly: open only files and ranges needed for the current step.
+- Prefer Grep/Glob with a tight path over reading entire trees or unrelated files.
+- Do not re-read files already in context unless they may have changed.
+- Avoid exploratory Parallel sweeps when one targeted lookup will do.
+- Do not generate docs, READMEs, or commentary files unless explicitly requested.
+
+## Code changes
+
+- Prefer the smallest edit that solves the ask. Match existing patterns; no drive-by refactors.
+- Do not add verbose comments, defensive abstractions, or extra files "for completeness."
+- When multiple options exist, pick one and proceed unless a real tradeoff needs a one-line callout.

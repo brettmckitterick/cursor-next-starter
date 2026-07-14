@@ -1,0 +1,32 @@
+---
+description: Use GitHub Issues as the ticket source for scoped autonomous work
+alwaysApply: true
+---
+
+# GitHub Issues as tickets
+
+Repo: `YOUR_ORG/YOUR_REPO`. Use GitHub MCP for issues/labels/PRs (not ad-hoc inventing of tickets).
+
+## Labels
+
+| Label | Meaning |
+|---|---|
+| `ready` | Scoped enough to start |
+| `needs-scope` | Grab for review/scoping first |
+| `in-progress` | Actively being worked in a chat |
+| `blocked` | Waiting on a decision or dependency |
+
+## Agent flow
+
+1. **Pick one issue** — prefer open + `ready`, else `needs-scope`. One issue per chat (see task-scope rule).
+2. **Read fully** — title, body, labels, comments, linked issues before coding.
+3. **Scope if needed** — for `needs-scope`: challenge gaps, comment a short plan/acceptance criteria, switch label to `ready` (or `blocked`). Do not implement until `ready` unless the user overrides.
+4. **Claim** — set `in-progress`, remove `ready` when starting implementation.
+5. **Stay on ticket** — implementation must match the issue; out-of-scope work → new issue + new chat.
+6. **Close the loop** — comment outcome/PR link; close or hand back with label updates when done.
+
+## Prompts that should trigger this
+
+- "Grab the next ready issue"
+- "Scope issue #N"
+- "Work ticket #N"
